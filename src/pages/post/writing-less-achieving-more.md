@@ -1,33 +1,23 @@
 ---
 layout: ../../layouts/post.astro
-title: Writing Less, Achieving More
-description: Delve into the art of minimalist coding, where simplicity reigns supreme, leading to clearer, more efficient, and aesthetically pleasing code.
-dateFormatted: July 27th, 2023
+title: Writing less code that’s easier to read
+description: How I decide which parts of a function can go.
+dateFormatted: July 27, 2023
+technical: true
 ---
 
-![Writing Less, Achieve More](/assets/images/posts/workspace.jpg)
+![A desk set up for coding](/assets/images/posts/workspace.jpg)
 
-**Introduction**
+A short function can take a long time to understand. One dense expression can hide three decisions, especially if it handles loading, empty, and error states at once.
 
-Hey there, fellow code artisans and design enthusiasts! 🌿 In a world obsessed with more—more features, more functions, more everything—it's time we talk about the beauty of less. Dive with me into the world of minimalist code and discover how simplicity can be the ultimate sophistication.
+## Name each decision
 
-**The Philosophy Behind Minimalism**
+Take a screen that displays a list of expenses. I’d handle loading first, then errors, then an empty result. Once those cases are out of the way, the last part of the function has one job. It draws the list.
 
-1. **Clarity Over Clutter**: Clean code is easier to read, debug, and maintain.
-2. **Efficiency**: Often, the simplest solution is the most efficient one, both in terms of performance and development time.
-3. **Aesthetics**: Just as a minimalist design pleases the eye, minimalist code is a joy to the developer's soul.
+![Sketching the paths through a function](/assets/images/posts/flowchart.jpg)
 
-![Writing Less, Achieve More](/assets/images/posts/flowchart.jpg)
+## Remove the things the reader has to remember
 
-> "Simplicity is the ultimate sophistication." - Leonardo da Vinci (Yeah, he wasn't talking about code, but it still applies, right?)
+If two branches repeat the same calculation, give it a name. If a flag always has the same value, check its callers and see whether you can remove it. Leave a little space between unrelated steps.
 
-**Tips for Embracing Minimalist Coding**
-
-- **Refactor Relentlessly**: Always be on the lookout for ways to streamline and optimize your code.
-- **Embrace White Space**: Just as in design, white space in code can improve readability and comprehension.
-- **Prioritize Functionality**: Before adding a new feature, ask yourself if it truly adds value or just complicates things.
-- **Stay Updated**: Newer coding practices and languages often offer more concise ways to achieve the same results.
-
-**Conclusion**
-
-Minimalism isn't just a design trend; it's a mindset. In our coding journeys, it's essential to remember that sometimes less truly is more. So, the next time you're knee-deep in a complex function or a cluttered UI, take a step back and embrace the zen of minimalist code. Happy coding, and stay chic! 🍃
+Sometimes that adds a few lines. The test I like is whether I can come back a week later and find the empty state without tracing every other path.

@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/main.astro";
+import Experiments from "../components/experiments.astro";
+import Articles from "../components/articles.astro";
+import Heading from "../components/heading.astro";
+---
+
+<Layout title="Lab">
+  <h1>
+    Lab<span>.</span>
+  </h1>
+  <p class="lead">
+    Tools I use at work, apps I build for myself, and notes from the occasional
+    late night with my server.
+  </p>
+  <Heading title="Experiments" />
+  <Experiments />
+  <Heading title="Technical notes" href="/posts/" label="All writing" />
+  <Articles />
+</Layout>

@@ -1,82 +1,47 @@
 ---
-import experiences from "../collections/experiences.json";
-import AboutExperience from "../components/about-experience.astro";
-import PageHeading from "../components/page-heading.astro";
 import Layout from "../layouts/main.astro";
+import Contact from "../components/contact.astro";
+import Experience from "../components/experience.astro";
+import Heading from "../components/heading.astro";
+import Avatar from "../components/avatar.astro";
 ---
 
-<Layout title="About Me">
-  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
-    <PageHeading
-      title="About Me"
-      description="Hello 👋 I'm a Mobile engineer from Jakarta, Indonesia. I'm passionate about building new products and learning new technology."
-    />
-
-    <img
-      src="/assets/images/about.jpg"
-      class="relative z-30 w-full my-10 rounded-xl"
-    />
-
-    <h2 class="mb-2 text-2xl font-bold dark:text-neutral-200">Short Bio</h2>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg"
-    >
-      Mobile dev specialist with Flutter expertise 📱, learning Kotlin and Swift
-      📚. Backend amateur 🤷‍♂️, fast learner ⚡, and a team player 👥 focused on
-      building impactful apps.
-    </p>
-
-    <h2
-      class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200"
-    >
-      Experience
-    </h2>
-    <div class="px-5 py-10">
-      {
-        experiences.map((experience, loop) => {
-          return (
-            <>
-              {loop == 0 || loop == 1 ? (
-                <div class="pb-10 border-l border-gray-200 dark:border-neutral-700">
-                  <AboutExperience
-                    dates={experience.dates}
-                    role={experience.role}
-                    company={experience.company}
-                    description={experience.description}
-                    logo={experience.logo}
-                  />
-                </div>
-              ) : (
-                <AboutExperience
-                  dates={experience.dates}
-                  role={experience.role}
-                  company={experience.company}
-                  description={experience.description}
-                  logo={experience.logo}
-                />
-              )}
-            </>
-          );
-        })
-      }
+<Layout title="About">
+  <div class="hero">
+    <div class="bio">
+      <h1>
+        About me<span>.</span>
+      </h1>
+      <p class="intro">
+        I’m Garfianto Dwi Cahyadi, a product engineer based in Jakarta,
+        Indonesia.
+      </p>
+      <Contact />
     </div>
-
-    <h2
-      class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200"
-    >
-      Let's Connect
-    </h2>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg"
-    >
-      If you want to stay up to date with my work be sure to <a
-        href="https://www.linkedin.com/in/garfiantodwi/"
-        target="_blank"
-        class="text-indigo-600 underline">Connect me on LinkedIn</a
-      >, or you can send me an <a
-        href="mailto:fianto74@gmail.com"
-        class="text-indigo-600 underline">email</a
-      > and I'll be sure to get back to you.
+    <Avatar />
+  </div>
+  <div class="story">
+    <p>
+      I got my start building mobile apps and the APIs behind them. These days I
+      work on language learning tools. One of them, Sayo, gives people a place
+      to practice speaking English out loud.
     </p>
-  </section>
+    <p>
+      I’m drawn to problems I run into myself. When requests kept turning up in
+      WhatsApp, I built a way to turn them into Kanban tickets. That’s my
+      favorite kind of automation. One less thing to remember tomorrow.
+    </p>
+    <p>
+      I work with Flutter and Kotlin on mobile, and Next.js, Supabase, and Clerk
+      on the web. I use Claude and ChatGPT as I build, and Hermes for
+      automation. My <a href="/lab/">Lab</a> is where I keep notes on everything
+      from self-hosting to my first ESP32.
+    </p>
+    <p>
+      I’m open to full-time remote roles with international teams, especially
+      ones where I can help shape a product and build it across mobile and web.
+    </p>
+  </div>
+  <Heading title="Experience" href="/resume/" label="Résumé" />
+  <Experience full />
 </Layout>

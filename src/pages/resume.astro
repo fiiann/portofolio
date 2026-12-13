@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/main.astro";
+import Experience from "../components/experience.astro";
+import Heading from "../components/heading.astro";
+import { email, linkedin, github } from "../collections/site";
+import Icon from "../components/icon.astro";
+---
+
+<Layout title="Résumé">
+  <section class="resume">
+    <p class="meta">
+      Product Engineer <i>/</i> Jakarta, Indonesia
+    </p>
+    <h1>
+      Garfianto Dwi Cahyadi<span>.</span>
+    </h1>
+    <div class="actions">
+      <a href={"mailto:" + email}>{email}</a>
+      <a href={linkedin}>
+        LinkedIn <Icon name="external" />
+      </a>
+      <a href={github}>
+        GitHub <Icon name="external" />
+      </a>
+      <a class="solid" href="/garfianto-resume.pdf" download>
+        <Icon name="download" />
+        Download PDF
+      </a>
+    </div>
+    <p class="lead">
+      I build mobile and web apps, the APIs behind them, and tools that automate
+      everyday work. I’ve worked on language learning, retail, and employee
+      self-service products.
+    </p>
+    <Heading title="Experience" />
+    <Experience full />
+    <Heading title="Independent projects" />
+    <div class="story">
+      <p>
+        <strong>TopExpense</strong> · Built a personal expense tracker for
+        Android and the web, using Kotlin for Android.
+      </p>
+      <p>
+        <strong>TrackWeight</strong> · Created an Android app in Flutter for
+        logging weight over time.
+      </p>
+      <p>
+        <strong>Workflow automation</strong> · Used Hermes to turn WhatsApp
+        requests into Kanban tickets and automated my daily task list.
+      </p>
+    </div>
+    <Heading title="Tools and technologies" />
+    <div class="story">
+      <p>
+        Flutter, Dart, Kotlin, Next.js, TypeScript, Supabase, Clerk, Firebase,
+        MySQL, Docker, Dokploy, Git
+      </p>
+    </div>
+  </section>
+</Layout>

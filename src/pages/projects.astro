@@ -1,32 +1,15 @@
 ---
-import projects from "../collections/projects.json";
-import PageHeading from "../components/page-heading.astro";
-import Project from "../components/project.astro";
 import Layout from "../layouts/main.astro";
+import ProjectGrid from "../components/project.astro";
 ---
 
-<Layout title="My Projects">
-  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
-    <PageHeading
-      title="My Projects"
-      description="Here are some of the current projects I've been working on. I really enjoy creating new projects and coming up with new ideas. I'm always working on something new, so check back often!"
-    />
-
-    <div
-      class="z-50 grid items-stretch w-full grid-cols-1 my-8 gap-7 sm:gap-5 sm:grid-cols-2"
-    >
-      {
-        projects.map((project) => {
-          return (
-            <Project
-              name={project.name}
-              description={project.description}
-              image={project.image}
-              url={project.url}
-            />
-          )
-        })
-      }
-    </div>
-  </section>
+<Layout title="Work">
+  <h1>
+    Work<span>.</span>
+  </h1>
+  <p class="lead">
+    Some of the apps I’ve worked on, from English practice to the checkout
+    counter.
+  </p>
+  <ProjectGrid />
 </Layout>

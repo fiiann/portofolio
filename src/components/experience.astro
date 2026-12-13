@@ -1,0 +1,20 @@
+---
+import jobs from "../collections/experiences.json";
+const { full = false } = Astro.props;
+---
+
+<ol>
+  {jobs.map((job) => (
+    <li class="entry">
+      <span class="mark" aria-hidden="true">
+        {job.initials}
+      </span>
+      <div class="label">
+        {job.role}
+        <span class="desc">{job.company}</span>
+      </div>
+      <span class="date">{job.dates}</span>
+      {full && <p>{job.description}</p>}
+    </li>
+  ))}
+</ol>

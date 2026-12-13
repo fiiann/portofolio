@@ -1,33 +1,21 @@
 ---
 layout: ../../layouts/post.astro
-title: The Perfect Brew for Optimal Productivity
-description: This is a post about how creating and developing a blog for yourself can be beneficial
-dateFormatted: July 7th, 2023
+title: The coffee break before a debugging session
+description: A few minutes away from the screen while the kettle boils.
+dateFormatted: July 7, 2023
+technical: false
 ---
 
-![Coffee and Code](/assets/images/posts/perfect-coffee.jpg)
+![Coffee and code](/assets/images/posts/perfect-coffee.jpg)
 
-**Introduction**
+You know that point in a debugging session when you’re reading the same function for the sixth time? That’s a good time to put the kettle on.
 
-Greetings, fellow keyboard warriors and design dreamers! ☕️ Ever wondered why coffee shops are the unofficial office of developers and designers worldwide? Let's dive deep into the aromatic world of coffee and its symbiotic relationship with our craft.
+## A short reset
 
-**Why Coffee and Coding Go Hand in Hand**
+There’s a reason I like a pour-over for this. Measuring the beans, rinsing the filter, and waiting for the water to drain give me a few minutes away from the editor.
 
-1. **Caffeine Boost**: That gentle nudge of alertness can be the difference between a bug and a breakthrough.
-2. **Ritualistic Zen**: The process of brewing, the aroma, the first sip—it's a ritual that centers the mind.
-3. **Ambient Vibes**: The soft hum of conversations, the clinking of cups—it's the perfect white noise for concentration.
+![Making a pour-over](/assets/images/posts/pour-over.jpg)
 
-![Pour Over](/assets/images/posts/pour-over.jpg)
+An AeroPress works well for a quick cup. A French press is handy if somebody else wants coffee too. Fresh beans and a method you actually enjoy are a good place to start.
 
-> "Coffee is the common man’s gold, and like gold, it brings to every person the feeling of luxury and nobility." - Sheik-Abd-al-Kadir
-
-**Crafting the Perfect Coffee for Coding Sessions**
-
-- **Beans Matter**: Opt for single-origin, freshly roasted beans. The flavor profile can be a journey in itself.
-- **Brewing Techniques**: Whether it's Aeropress, French press, or pour-over, find what tickles your taste buds and suits your coding rhythm.
-- **Mind the Time**: Don't brew just before a deep debugging session; you don't want to be jittery when tracing that elusive bug.
-- **Stay Hydrated**: Remember, for every cup of coffee, drink a glass of water. Balance is key.
-
-**Conclusion**
-
-Coffee isn't just a beverage; for many of us, it's a lifeline, a muse, and a silent partner in our coding escapades. So, whether you're a latte lover or an espresso enthusiast, here's to the brew that fuels our passion. Code on and keep sipping! 🖤
+Before getting back to the keyboard, try describing the bug in a sentence. If the sentence starts with “I’m pretty sure,” you’ve probably found the next thing to test.

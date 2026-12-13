@@ -1,32 +1,55 @@
 [
-	{
-		"name": "Randu - Pos & Kasir",
-		"description": "Randu - POS & Cashier  is a sleek, efficient point of sale and cashier system designed to streamline sales, inventory, and payment processes, with features like receipt printing, sales tracking, and secure transactions., simulating real-life conversations to enhance your speaking and listening skills",
-		"image": "/assets/images/projects/randu_pos.png",
-		"url": "https://www.randu.id/"
-	},
-	{
-		"name": "Sayo",
-		"description": "Practice speaking English with our advanced AI, simulating real-life conversations to enhance your speaking and listening skills",
-		"image": "/assets/images/projects/sayo.jpeg",
-		"url": "https://www.sayo.ai/"
-	},
-	{
-		"name": "Hits Hutama Karya",
-		"description": "Hits Hutama Karya is a comprehensive HRIS mobile app offering employee self-service, recruitment, onboarding, performance management, compensation, succession planning, and secure data management for HR leaders and employees on iOS and Android.",
-		"image": "/assets/images/projects/hits.png",
-		"url": "https://play.google.com/store/apps/details?id=com.hutamakarya.hits"
-	},
-	{
-		"name": "iHome-Security",
-		"description": "iHome Security is an app designed for residential security clusters, enabling security personnel to manage daily attendance, conduct patrols, record visitor information, and report incidents efficiently.",
-		"image": "/assets/images/projects/ihome.jpeg",
-		"url": "https://klasterpintar.com/"
-	},
-	{
-		"name": "Absenku Profesional",
-		"description": "Absenku Profesional is a comprehensive attendance management app with features like face recognition, geotagging, shift scheduling, and detailed reporting, allowing you to monitor and manage employee attendance, leave requests, and work locations efficiently.",
-		"image": "/assets/images/projects/absenku.jpeg",
-		"url": "https://absenku.com"
-	}
+  {
+    "name": "Sayo",
+    "description": "Practicing a language is easier when someone is there to talk to. I worked on Sayo’s mobile app, where learners can speak with an AI tutor and get feedback on their English.",
+    "image": "/assets/images/projects/sayo.jpeg",
+    "url": "https://www.sayo.ai/",
+    "slug": "sayo",
+    "summary": "AI English tutor",
+    "focus": "Mobile engineering · Education"
+  },
+  {
+    "name": "Randu POS",
+    "description": "Randu brings the steps of a sale together for shops and restaurants. Cashiers can ring up an order, take payment, and print a receipt while the business keeps track of stock and sales.",
+    "image": "/assets/images/projects/randu_pos.png",
+    "url": "https://www.randu.id/",
+    "slug": "randu",
+    "summary": "Sales and inventory",
+    "focus": "Point of sale · Retail"
+  },
+  {
+    "name": "HITS",
+    "description": "Hutama Karya employees can clock in, request leave, and check benefits from their phones. Managers can review and approve requests in the same app.",
+    "image": "/assets/images/projects/hits.png",
+    "url": "https://play.google.com/store/apps/details?id=com.hutamakarya.hits",
+    "slug": "hits",
+    "summary": "Employee self-service",
+    "focus": "iOS and Android · HR"
+  },
+  {
+    "slug": "expense",
+    "name": "TopExpense",
+    "summary": "Personal expense tracker",
+    "description": "I built TopExpense to keep track of everyday spending on Android and the web. I used Kotlin for the Android app. Both versions are personal projects and haven’t been released publicly.",
+    "focus": "Kotlin · Android and web",
+    "unreleased": true
+  },
+  {
+    "name": "iHome Security",
+    "description": "Security teams use iHome to log visitors, record patrols, and report incidents around a residential complex.",
+    "image": "/assets/images/projects/ihome.jpeg",
+    "url": "https://klasterpintar.com/",
+    "slug": "ihome",
+    "summary": "Residential security",
+    "focus": "Mobile · Security"
+  },
+  {
+    "name": "Absenku Profesional",
+    "description": "Absenku brings clock-ins, shift schedules, and time off into one app. Staff can check in with facial recognition and location data, and managers can review attendance reports.",
+    "image": "/assets/images/projects/absenku.jpeg",
+    "url": "https://absenku.com",
+    "slug": "absenku",
+    "summary": "Attendance and scheduling",
+    "focus": "Mobile · HR"
+  }
 ]

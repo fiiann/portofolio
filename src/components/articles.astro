@@ -1,0 +1,32 @@
+---
+import Icon from "./icon.astro";
+interface Metadata {
+  frontmatter: {
+    title: string;
+    dateFormatted: string;
+    description: string;
+    technical?: boolean;
+  };
+}
+const { technical = true } = Astro.props;
+const posts = Object.entries(
+  import.meta.glob<Metadata>("../pages/post/*.md", { eager: true }),
+)
+  .map(([path, module]) => ({
+    ...module.frontmatter,
+    url: "/post/" + path.split("/").pop()?.replace(".md", "") + "/",
+  }))
+  .filter((post) => !technical || post.technical)
+  .sort((a, b) => Date.parse(b.dateFormatted) - Date.parse(a.dateFormatted));
+---
+
+{posts.map((post) => (
+  <a class="entry" href={post.url}>
+    <span class="label">
+      {post.title}
+      <span class="desc">{post.description}</span>
+    </span>
+    <span class="date">{post.dateFormatted}</span>
+    <Icon name="arrow" />
+  </a>
+))}

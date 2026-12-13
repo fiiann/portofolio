@@ -1,0 +1,21 @@
+---
+import { experiments } from "../collections/site";
+import Icon from "./icon.astro";
+const { limit = experiments.length } = Astro.props;
+---
+
+{experiments.slice(0, limit).map((item) => (
+  <details class="experiment">
+    <summary class="entry">
+      <span class="mark peach">
+        <Icon name={item.icon} size={20} />
+      </span>
+      <span class="label">
+        {item.name}
+        <span class="desc">{item.stack}</span>
+      </span>
+      <Icon name="plus" />
+    </summary>
+    <p>{item.detail}</p>
+  </details>
+))}

@@ -1,0 +1,40 @@
+---
+import Icon from "./icon.astro";
+import { email, linkedin } from "../collections/site";
+---
+
+<div class="actions">
+  <button class="solid" data-open="contact" aria-haspopup="dialog">
+    <Icon name="mail" /> Email me
+  </button>
+  <a href={linkedin} target="_blank" rel="noopener">
+    LinkedIn <Icon name="external" size={14} />
+  </a>
+  <a href="/resume/">
+    Résumé <Icon name="file" size={14} />
+  </a>
+</div>
+<dialog id="contact" aria-labelledby="contact-title">
+  <div class="dialoghead">
+    <h2 id="contact-title">Get in touch</h2>
+    <button data-close aria-label="Close">
+      <Icon name="close" />
+    </button>
+  </div>
+  <p>
+    I’m open to remote product engineering roles. Tell me a little about your
+    team and what you’re building.
+  </p>
+  <a class="address" href={"mailto:" + email}>
+    {email}
+  </a>
+  <div class="actions">
+    <button class="solid" data-copy={email}>
+      <Icon name="copy" />
+      <span aria-live="polite">Copy email</span>
+    </button>
+    <a href={"mailto:" + email}>
+      Open mail app <Icon name="external" />
+    </a>
+  </div>
+</dialog>

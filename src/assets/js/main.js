@@ -1,175 +1,89 @@
-// Add your javascript here
-
-window.darkMode = false;
-
-const stickyClasses = ["fixed", "h-14"];
-const unstickyClasses = ["absolute", "h-20"];
-const stickyClassesContainer = [
-	"border-neutral-300/50",
-	"bg-white/80",
-	"dark:border-neutral-600/40",
-	"dark:bg-neutral-900/60",
-	"backdrop-blur-2xl",
-];
-const unstickyClassesContainer = ["border-transparent"];
-let headerElement = null;
-
-document.addEventListener("DOMContentLoaded", () => {
-	headerElement = document.getElementById("header");
-
-	if (
-		localStorage.getItem("dark_mode") &&
-		localStorage.getItem("dark_mode") === "true"
-	) {
-		window.darkMode = true;
-		showNight();
-	} else {
-		showDay();
-	}
-	stickyHeaderFuncionality();
-	applyMenuItemClasses();
-	evaluateHeaderPosition();
-	mobileMenuFunctionality();
+const themes = document.querySelector(".themes");
+const modeButtons = themes.querySelectorAll("button");
+function updateThemeMenu() {
+  for (const button of modeButtons) {
+    button.setAttribute(
+      "aria-pressed",
+      String(
+        button.dataset.themeChoice ===
+          (document.documentElement.dataset.theme || "system"),
+      ),
+    );
+  }
+}
+updateThemeMenu();
+for (const button of modeButtons) {
+  button.addEventListener("click", () => {
+    const mode = button.dataset.themeChoice;
+    document.documentElement.dataset.theme = mode;
+    try {
+      localStorage.setItem("theme", mode);
+    } catch {}
+    themes.open = false;
+    themes.querySelector("summary").focus();
+    updateThemeMenu();
+  });
+}
+document.addEventListener("click", (event) => {
+  if (!themes.contains(event.target)) themes.open = false;
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && themes.open) {
+    themes.open = false;
+    themes.querySelector("summary").focus();
+  }
 });
 
-// window.toggleDarkMode = function(){
-//     document.documentElement.classList.toggle('dark');
-//     if(document.documentElement.classList.contains('dark')){
-//         localStorage.setItem('dark_mode', true);
-//         window.darkMode = true;
-//     } else {
-//         window.darkMode = false;
-//         localStorage.setItem('dark_mode', false);
-//     }
-// }
+for (const button of document.querySelectorAll("[data-open]")) {
+  const dialog = document.getElementById(button.dataset.open);
+  button.addEventListener("click", () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog
+    .querySelector("[data-close]")
+    .addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    )
+      dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    dialog.querySelectorAll("details").forEach((item) => (item.open = false));
+  });
+}
 
-window.stickyHeaderFuncionality = () => {
-	window.addEventListener("scroll", () => {
-		evaluateHeaderPosition();
-	});
-};
-
-window.evaluateHeaderPosition = () => {
-	if (window.scrollY > 16) {
-		headerElement.firstElementChild.classList.add(...stickyClassesContainer);
-		headerElement.firstElementChild.classList.remove(
-			...unstickyClassesContainer,
-		);
-		headerElement.classList.add(...stickyClasses);
-		headerElement.classList.remove(...unstickyClasses);
-		document.getElementById("menu").classList.add("top-[56px]");
-		document.getElementById("menu").classList.remove("top-[75px]");
-	} else {
-		headerElement.firstElementChild.classList.remove(...stickyClassesContainer);
-		headerElement.firstElementChild.classList.add(...unstickyClassesContainer);
-		headerElement.classList.add(...unstickyClasses);
-		headerElement.classList.remove(...stickyClasses);
-		document.getElementById("menu").classList.remove("top-[56px]");
-		document.getElementById("menu").classList.add("top-[75px]");
-	}
-};
-
-document.getElementById("darkToggle").addEventListener("click", () => {
-	document.documentElement.classList.add("duration-300");
-
-	if (document.documentElement.classList.contains("dark")) {
-		localStorage.removeItem("dark_mode");
-		showDay(true);
-	} else {
-		localStorage.setItem("dark_mode", true);
-		showNight(true);
-	}
+const copyButton = document.querySelector("[data-copy]");
+let reset;
+copyButton?.addEventListener("click", async () => {
+  const label = copyButton.querySelector("span");
+  try {
+    await navigator.clipboard.writeText(copyButton.dataset.copy);
+    label.textContent = "Email copied";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector(".address"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = "Select and copy above";
+  }
+  clearTimeout(reset);
+  reset = setTimeout(() => (label.textContent = "Copy email"), 2500);
 });
 
-function showDay(animate) {
-	document.getElementById("sun").classList.remove("setting");
-	document.getElementById("moon").classList.remove("rising");
-
-	let timeout = 0;
-
-	if (animate) {
-		timeout = 500;
-
-		document.getElementById("moon").classList.add("setting");
-	}
-
-	setTimeout(() => {
-		document.getElementById("dayText").classList.remove("hidden");
-		document.getElementById("nightText").classList.add("hidden");
-
-		document.getElementById("moon").classList.add("hidden");
-		document.getElementById("sun").classList.remove("hidden");
-
-		if (animate) {
-			document.documentElement.classList.remove("dark");
-			document.getElementById("sun").classList.add("rising");
-		}
-	}, timeout);
-}
-
-function showNight(animate) {
-	document.getElementById("moon").classList.remove("setting");
-	document.getElementById("sun").classList.remove("rising");
-
-	let timeout = 0;
-
-	if (animate) {
-		timeout = 500;
-
-		document.getElementById("sun").classList.add("setting");
-	}
-
-	setTimeout(() => {
-		document.getElementById("nightText").classList.remove("hidden");
-		document.getElementById("dayText").classList.add("hidden");
-
-		document.getElementById("sun").classList.add("hidden");
-		document.getElementById("moon").classList.remove("hidden");
-
-		if (animate) {
-			document.documentElement.classList.add("dark");
-			document.getElementById("moon").classList.add("rising");
-		}
-	}, timeout);
-}
-
-window.applyMenuItemClasses = () => {
-	const menuItems = document.querySelectorAll("#menu a");
-	for (let i = 0; i < menuItems.length; i++) {
-		if (menuItems[i].pathname === window.location.pathname) {
-			menuItems[i].classList.add("text-neutral-900", "dark:text-white");
-		}
-	}
-	//:class="{ 'text-neutral-900 dark:text-white': window.location.pathname == '{menu.url}', 'text-neutral-700 dark:text-neutral-400': window.location.pathname != '{menu.url}' }"
-};
-
-function mobileMenuFunctionality() {
-	document.getElementById("openMenu").addEventListener("click", () => {
-		openMobileMenu();
-	});
-
-	document.getElementById("closeMenu").addEventListener("click", () => {
-		closeMobileMenu();
-	});
-}
-
-window.openMobileMenu = () => {
-	document.getElementById("openMenu").classList.add("hidden");
-	document.getElementById("closeMenu").classList.remove("hidden");
-	document.getElementById("menu").classList.remove("hidden");
-	document.getElementById("mobileMenuBackground").classList.add("opacity-0");
-	document.getElementById("mobileMenuBackground").classList.remove("hidden");
-
-	setTimeout(() => {
-		document
-			.getElementById("mobileMenuBackground")
-			.classList.remove("opacity-0");
-	}, 1);
-};
-
-window.closeMobileMenu = () => {
-	document.getElementById("closeMenu").classList.add("hidden");
-	document.getElementById("openMenu").classList.remove("hidden");
-	document.getElementById("menu").classList.add("hidden");
-	document.getElementById("mobileMenuBackground").classList.add("hidden");
-};
+const sprite = document.querySelector(".sprite");
+let wave;
+sprite?.addEventListener("click", () => {
+  clearTimeout(wave);
+  sprite.classList.remove("wave");
+  void sprite.offsetWidth;
+  sprite.classList.add("wave");
+  wave = setTimeout(() => sprite.classList.remove("wave"), 1150);
+});

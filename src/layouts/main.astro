@@ -1,46 +1,52 @@
 ---
-import Footer from "../components/footer.astro";
+import "../assets/css/main.css";
 import Header from "../components/header.astro";
-import SquareLines from "../components/square-lines.astro";
-const { title } = Astro.props;
+import Footer from "../components/footer.astro";
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Garfianto is a product engineer in Indonesia building mobile apps, web products, and automations. Explore his projects, experience, and technical notes.",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-
-    <!-- Used to add dark mode right away, adding here prevents any flicker -->
-    <script is:inline>
-      if (typeof Storage !== "undefined") {
-        if (
-          localStorage.getItem("dark_mode") &&
-          localStorage.getItem("dark_mode") == "true"
-        ) {
-          document.documentElement.classList.add("dark");
-        }
-      }
-    </script>
-
-    <style>
-      .prose img {
-        border-radius: 20px;
-      }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/avatar.svg" />
     <link
-      rel="icon"
-      type="image/x-icon"
-      href="../assets/images/favicon.png"
+      rel="preload"
+      href="/fonts/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
     />
-    <script src="../assets/css/main.css"></script>
+    <title>{title} · Garfianto</title>
+    <script is:inline>
+      try {
+        const mode =
+          localStorage.getItem("theme") ||
+          (localStorage.getItem("dark_mode") === "true" ? "dark" : "system");
+        if (["light", "dark", "system"].includes(mode))
+          document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
-  <body class="antialiased bg-white dark:bg-neutral-950">
-    <SquareLines />
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <Header />
-    <slot />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
     <Footer />
     <script src="../assets/js/main.js"></script>
     <Fragment set:html={import.meta.env.FOOTER_INJECT} />

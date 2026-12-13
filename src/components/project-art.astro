@@ -1,0 +1,67 @@
+---
+import Icon from "./icon.astro";
+interface Props {
+  slug: string;
+  image?: string;
+}
+const { slug, image } = Astro.props;
+---
+
+<span class:list={["art", slug]} aria-hidden="true">
+  {slug === "sayo" ? (
+    <>
+      <span class="phone">
+        <b>Sayo</b>
+        <span class="orb">
+          <Icon name="wave" />
+        </span>
+        Let’s talk
+      </span>
+      <span class="sound">
+        {[6, 12, 18, 8, 22, 15, 9, 12, 6].map((h) => (
+          <i style={"height:" + h + "px"}></i>
+        ))}
+      </span>
+    </>
+  ) : slug === "randu" ? (
+    <>
+      <span class="terminal">
+        <b>
+          Randu POS <Icon name="bag" />
+        </b>
+        <span class="goods">
+          {["coffee", "cake", "pizza", "cup", "ice", "fruit"].map((item) => (
+            <i>
+              <Icon name={item} />
+            </i>
+          ))}
+        </span>
+      </span>
+      <span class="ticket">Randu POS</span>
+    </>
+  ) : slug === "hits" ? (
+    <>
+      <span class="phone">
+        <b>HITS</b>
+        <span class="time">09:41</span>
+        <span class="clock">Clock in</span>
+      </span>
+      <span class="bubble">
+        <Icon name="check" /> Approved
+      </span>
+    </>
+  ) : slug === "expense" ? (
+    <>
+      <span class="phone">
+        <b>TopExpense</b>
+        <span class="ring"></span>
+        <strong>Expenses</strong>
+      </span>
+      <span class="bubble">
+        <Icon name="coffee" /> Coffee
+      </span>
+    </>
+  ) : (
+    <img alt="" loading="lazy" src={image} />
+  )}
+</span>

@@ -1,32 +1,21 @@
 ---
 layout: ../../layouts/post.astro
-title: The Revival of Vintage Tech
-description: Embark on a nostalgic journey exploring the charm of vintage tech and its unexpected resurgence among modern developers and designers.
-dateFormatted: July 27th, 2023
+title: What old hardware gets right
+description: A few interface lessons from record players and rotary phones.
+dateFormatted: July 27, 2023
+technical: false
 ---
 
-![Vintage Tech](/assets/images/posts/vintage-tech-01.jpg)
+![Vintage electronics](/assets/images/posts/vintage-tech-01.jpg)
 
-**Introduction**
+A record player has a surprisingly useful progress indicator. Look at the position of the needle and you can tell roughly how much music is left.
 
-Hey, digital nomads and pixel perfectionists! 🌌 In our quest for the sleekest UIs and the most efficient algorithms, have we forgotten the tactile joy of analog tech? Let's take a nostalgic trip down memory lane and explore why vintage tech is making a comeback in our hyper-digital age.
+## Controls you can feel
 
-**The Allure of Analog**
+A rotary dial returns to its starting point. A switch stays where you left it. Those details tell you that something happened and give you a sense of what the device will do next.
 
-1. **Tactile Satisfaction**: There's something undeniably satisfying about the clack of a typewriter or the whir of a rotary phone.
-2. **Digital Detox**: Vintage tech offers a break from the constant pings and notifications of our modern devices.
-3. **Aesthetic Appeal**: Let's be honest, a vinyl record player just looks cooler than a Bluetooth speaker.
+![A closer look at vintage equipment](/assets/images/posts/vintage-tech-02.jpg)
 
-![Vintage Tech](/assets/images/posts/vintage-tech-02.jpg)
+On a phone, a tap can be almost silent. If the screen looks exactly the same afterward, I’ll probably tap again. A button that changes state while it saves, then shows the result, gives me the feedback I miss from a physical control.
 
-> "In our rush to the future, we often forget the beauty of the past." - Yours Truly
-
-**Why Developers and Designers are Embracing the Past**
-
-- **Inspiration**: Old tech brings a fresh perspective, sparking creativity in unexpected ways.
-- **Mindfulness**: Analog devices, devoid of distractions, promote a more focused and intentional work ethic.
-- **Nostalgia**: For those of us who grew up in the 90s, there's a comforting familiarity in the tech of yesteryears.
-
-**Conclusion**
-
-So, next time you're stuck in a coding rut or facing designer's block, maybe swap out the MacBook for a typewriter, or trade Spotify for a vinyl spin. Sometimes, the past holds the key to unlocking our future creativity. Stay groovy and keep designing outside the box! 🚀
+Old hardware has plenty of inconveniences. Still, I’d happily borrow that clarity for the next app I build.
